@@ -3,19 +3,13 @@
 
 public class Solution extends VersionControl {
     public int firstBadVersion(int n) {
-        int start=0;
-        int end=n;
-        int sol=-1;
-        while(start<=end){
-            int mid=start+(end-start)/2;
-            if(isBadVersion(mid)){
-                sol=mid;
-                end=mid-1;
-            }
-            else{
-                start=mid+1;
-            }
+        int l=0; 
+        int u=n;
+        while(l<=u){
+            int mid=l+(u-l)/2;
+            if(isBadVersion(mid))u=mid-1;
+            else l=mid+1;
         }
-        return sol;
+        return l;
     }
 }
